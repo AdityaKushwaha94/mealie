@@ -188,7 +188,6 @@ def auto_init():  # sourcery no-metrics
 
                 if not hasattr(cls, key):
                     continue
-                    # raise TypeError(f"Invalid keyword argument: {key}")
 
                 if key in model_columns:
                     setattr(self, key, val)
