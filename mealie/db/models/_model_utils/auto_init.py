@@ -34,7 +34,6 @@ class AutoInitConfig(BaseModel):
 
     get_attr: str | None = None
     exclude: set = Field(default_factory=_default_exclusion)
-    # auto_create: bool = False
 
 
 def _get_config(relation_cls: type[SqlAlchemyBase], *, protect_primary_key: bool = True) -> AutoInitConfig:
@@ -189,7 +188,6 @@ def auto_init():  # sourcery no-metrics
 
                 if not hasattr(cls, key):
                     continue
-                    # raise TypeError(f"Invalid keyword argument: {key}")
 
                 if key in model_columns:
                     setattr(self, key, val)
